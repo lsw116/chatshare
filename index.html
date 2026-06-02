@@ -74,7 +74,7 @@
 
         /* 文字渐变 */
         .text-gradient-blue {
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #2563eb 0%, #0f766e 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -90,7 +90,7 @@
         nav .hidden.md\:flex { gap: 1.15rem !important; }
         nav a { white-space: nowrap; }
         .relative.pt-8.pb-6 { padding-top: 1.6rem !important; padding-bottom: 1.2rem !important; }
-        .relative.pt-8.pb-6 h1 { letter-spacing: -0.05em; line-height: 1.08; }
+        .relative.pt-8.pb-6 h1 { letter-spacing: 0; line-height: 1.08; }
         main .grid { gap: 1rem !important; }
         .glass-card { border-radius: var(--card-radius) !important; }
         .lg\:col-span-4 > a { min-height: 118px; }
@@ -103,6 +103,291 @@
             .relative.pt-8.pb-6 h1 { font-size: 2rem !important; }
             .lg\:col-span-4 > a { min-height: 104px; }
             .lg\:col-span-4 { gap: .7rem !important; }
+        }
+
+        /* ===== UI整体布局：保留所有文字，仅优化信息层级、分页入口和响应式 ===== */
+        :root {
+            --site-bg: #f4f8fb;
+            --site-ink: #142033;
+            --site-muted: #526174;
+            --site-line: #d8e2ec;
+            --site-blue: #2563eb;
+            --site-teal: #0f766e;
+            --site-amber: #c76a15;
+            --site-surface: rgba(255, 255, 255, 0.92);
+            --site-shadow: 0 18px 45px rgba(20, 32, 51, 0.08);
+            --site-radius: 8px;
+        }
+
+        body {
+            color: var(--site-ink);
+            background:
+                linear-gradient(180deg, #f7fbff 0%, #eef6f4 52%, #f8fafc 100%);
+            letter-spacing: 0;
+        }
+
+        .aurora-bg { display: none; }
+
+        .glass-card,
+        .rounded-xl,
+        .rounded-2xl,
+        .rounded-full {
+            border-radius: var(--site-radius) !important;
+        }
+
+        nav.sticky {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid var(--site-line);
+            box-shadow: 0 10px 30px rgba(20, 32, 51, 0.06);
+        }
+
+        nav .h-14 { min-height: 68px; height: auto; }
+        nav .hidden.md\:flex { gap: .45rem !important; }
+
+        nav a {
+            padding: .58rem .78rem;
+            color: #24415f !important;
+            border-radius: var(--site-radius);
+            text-decoration: none;
+        }
+
+        nav a:hover { background: #eef6ff; color: #0f4fb7 !important; }
+
+        nav .hidden.md\:flex a:first-child {
+            color: #fff !important;
+            background: var(--site-teal);
+            box-shadow: 0 10px 24px rgba(15, 118, 110, 0.18);
+        }
+
+        #mobile-menu {
+            background: rgba(255,255,255,.98) !important;
+            border-bottom: 1px solid var(--site-line) !important;
+        }
+
+        .site-hero {
+            max-width: 1180px;
+            margin: 24px auto 16px;
+            padding: 42px 34px !important;
+            text-align: left;
+            background: var(--site-surface);
+            border: 1px solid var(--site-line);
+            border-radius: var(--site-radius);
+            box-shadow: var(--site-shadow);
+        }
+
+        .site-hero h1 {
+            margin-bottom: 18px;
+            color: var(--site-ink);
+            letter-spacing: 0 !important;
+            line-height: 1.12;
+        }
+
+        .text-gradient-blue {
+            background: none;
+            color: var(--site-teal);
+            -webkit-text-fill-color: var(--site-teal);
+        }
+
+        .site-hero > .flex.justify-center {
+            justify-content: flex-start !important;
+            align-items: flex-start !important;
+            max-width: 880px;
+        }
+
+        .site-hero > .flex.justify-center span:last-child {
+            color: var(--site-muted);
+            line-height: 1.7;
+        }
+
+        .model-strip {
+            justify-content: flex-start !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-top: 8px;
+        }
+
+        .model-strip > div {
+            background: #fff !important;
+            border: 1px solid var(--site-line) !important;
+            box-shadow: 0 8px 18px rgba(20, 32, 51, 0.06);
+        }
+
+        .site-shell {
+            max-width: 1180px;
+            padding-top: 0 !important;
+            justify-content: flex-start !important;
+        }
+
+        .site-grid {
+            gap: 18px !important;
+            align-items: start !important;
+            height: auto !important;
+        }
+
+        .site-grid > div { height: auto !important; }
+
+        .content-panel {
+            background: #fff !important;
+            border: 1px solid var(--site-line) !important;
+            box-shadow: var(--site-shadow);
+            justify-content: flex-start !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+
+        .content-panel > .pointer-events-none { display: none; }
+
+        .content-panel h2 {
+            letter-spacing: 0;
+            line-height: 1.38;
+            border-bottom: 1px solid var(--site-line);
+            padding-bottom: 14px;
+        }
+
+        .content-panel .bg-amber-50\/70 {
+            background: #fff7ed !important;
+            border-color: #fed7aa !important;
+        }
+
+        .content-panel .space-y-6 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            padding-left: 0;
+        }
+
+        .content-panel .space-y-6 > div {
+            padding: 16px;
+            border: 1px solid var(--site-line);
+            border-radius: var(--site-radius);
+            background: #f8fbfd;
+        }
+
+        .content-panel .space-y-6 > div > div:first-child {
+            background: #e7f8f3 !important;
+            color: var(--site-teal) !important;
+        }
+
+        .action-panel {
+            display: grid !important;
+            grid-template-columns: 1fr;
+            gap: 12px !important;
+            height: auto !important;
+            align-content: start;
+        }
+
+        .action-card {
+            min-height: 116px;
+            background: #fff !important;
+            border: 1px solid var(--site-line) !important;
+            box-shadow: 0 14px 34px rgba(20, 32, 51, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 5px;
+            background: var(--site-blue);
+        }
+
+        .action-card:nth-of-type(2)::before { background: var(--site-amber); }
+        .action-card:nth-of-type(3)::before { background: var(--site-teal); }
+        .action-card:nth-of-type(5)::before { background: var(--site-teal); }
+
+        .glass-card-hover:hover {
+            transform: translateY(-2px);
+            background: #fff !important;
+            border-color: #b7c8d8 !important;
+            box-shadow: 0 20px 44px rgba(20, 32, 51, 0.12);
+        }
+
+        .contact-link {
+            text-decoration: none;
+            color: inherit;
+            order: 5;
+        }
+
+        .contact-link .glass-card {
+            background: #f8fbfd !important;
+            border: 1px dashed #b7c8d8 !important;
+        }
+
+        #toast-message {
+            border-radius: var(--site-radius) !important;
+            background: rgba(20, 32, 51, .96) !important;
+        }
+
+        footer {
+            margin-top: 30px !important;
+            border-top: 1px solid var(--site-line) !important;
+            background: rgba(255,255,255,.84) !important;
+        }
+
+        @media (max-width: 1024px) {
+            .content-panel .space-y-6 { grid-template-columns: 1fr; }
+            .action-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .action-panel > a { min-height: 112px; }
+        }
+
+        @media (max-width: 768px) {
+            nav .h-14 { min-height: 60px; }
+            .site-hero {
+                margin: 14px 12px 12px;
+                padding: 24px 16px !important;
+                overflow: hidden;
+            }
+            .site-hero h1 {
+                font-size: 26px !important;
+                line-height: 1.22;
+                word-break: break-all;
+                overflow-wrap: anywhere;
+            }
+            .site-hero h1 span {
+                display: block;
+                width: 100%;
+                padding-right: 42px;
+            }
+            .site-hero > .flex.justify-center {
+                display: block !important;
+                max-width: 100%;
+            }
+            .site-hero > .flex.justify-center span:first-child {
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+            .site-hero > .flex.justify-center span:last-child {
+                display: block;
+                width: 100%;
+                padding-right: 58px;
+                font-size: 13px;
+                line-height: 1.72;
+                word-break: break-all;
+                overflow-wrap: anywhere;
+            }
+            .model-strip {
+                max-width: 100%;
+                padding-right: 0 !important;
+            }
+            .site-shell { padding-left: 12px !important; padding-right: 12px !important; }
+            .action-panel { grid-template-columns: 1fr; }
+            .action-card { min-height: 104px; }
+            .content-panel { padding: 18px !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
         }
 
     </style>
@@ -132,7 +417,7 @@
                 <div class="hidden md:flex items-center gap-6">
                     <a href="https://node1.chatshare.biz/" target="_blank" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200">系统登录入口</a>
                     <a href="https://fe.dtyuedan.cn/shop/chatshare.top" target="_blank" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200">Chatshare激活码购买</a>
-                    <a href="/help" target="_blank" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200">系统使用指南</a>
+                    <a href="help.html" target="_blank" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200">系统使用指南</a>
                     <a href="javascript:void(0);" onclick="showContactToast(event)" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200">联系客服</a>
                 </div>
 
@@ -151,7 +436,7 @@
             <div class="px-4 pt-2 pb-4 space-y-2 flex flex-col">
                 <a href="https://node1.chatshare.biz/" target="_blank" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors">系统登录入口</a>
                 <a href="https://fe.dtyuedan.cn/shop/chatshare.top" target="_blank" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors">Chatshare激活码购买</a>
-                <a href="/help" target="_blank" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors">系统使用指南</a>
+                <a href="help.html" target="_blank" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors">系统使用指南</a>
                 <a href="javascript:void(0);" onclick="showContactToast(event)" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50 transition-colors">联系客服</a>
             </div>
         </div>
@@ -159,7 +444,7 @@
     
 
     <!-- Hero Section (大幅减少上下间距以适配单屏显示) -->
-    <div class="relative pt-8 pb-6 text-center px-4"> <!-- pt-16->pt-8, pb-12->pb-6 -->
+    <div class="relative pt-8 pb-6 text-center px-4 site-hero"> <!-- pt-16->pt-8, pb-12->pb-6 -->
         <h1 class="relative z-10 text-3xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-sm"> <!-- text-4xl->3xl, mb-6->mb-4 -->
             <span class="text-slate-800">让全世界顶级AI大模型</span><br class="md:hidden">
             <span class="text-gradient-blue">为您打工</span>
@@ -170,7 +455,7 @@
             <span class="text-slate-500 text-sm md:text-base font-medium">集成 ChatGPT, Claude, Gemini, Grok, Banana , Sora等最强模型，直连官网，同步更新，季卡日均低至1.5元起！</span>
         </div>
 
-        <div class="relative z-10 max-w-6xl mx-auto overflow-x-auto no-scrollbar flex gap-3 px-4 pb-2 justify-start md:justify-center">
+        <div class="relative z-10 max-w-6xl mx-auto overflow-x-auto no-scrollbar flex gap-3 px-4 pb-2 justify-start md:justify-center model-strip">
             <!-- 胶囊样式 -->
             <div class="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/60 border border-white/60 backdrop-blur-sm text-slate-600 font-semibold cursor-default text-xs md:text-sm shadow-sm hover:bg-white hover:shadow-md transition-all">
                 <!-- ChatGPT Logo (OpenAI Standard) -->
@@ -197,14 +482,14 @@
                 <svg class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Grok
             </div>
             <div class="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/60 border border-white/60 backdrop-blur-sm text-slate-600 font-semibold cursor-default text-xs md:text-sm shadow-sm hover:bg-white hover:shadow-md transition-all">
-                <svg class="w-4 h-4 text-purple-600" viewBox="0 0 24 24" fill="currentColor"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>banana pro
+                <svg class="w-4 h-4 text-teal-600" viewBox="0 0 24 24" fill="currentColor"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>banana pro
             </div>
         </div>
     </div>
 
     <!-- 主要内容区 (减小间距) -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 w-full flex flex-col justify-center"> <!-- py-4 改为 py-2 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch h-full"> <!-- gap-6 改为 gap-5 -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 w-full flex flex-col justify-center site-shell"> <!-- py-4 改为 py-2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch h-full site-grid"> <!-- gap-6 改为 gap-5 -->
             
             <!-- 
                 核心修改点：
@@ -212,7 +497,7 @@
                 手机端（默认）显示顺序为第2，电脑端（lg）显示顺序为第1（左边）
             -->
             <div class="lg:col-span-8 flex flex-col h-full order-2 lg:order-1">
-                <div class="glass-card left-panel-glass rounded-2xl p-6 h-full flex flex-col justify-center relative overflow-hidden">
+                <div class="glass-card left-panel-glass rounded-2xl p-6 h-full flex flex-col justify-center relative overflow-hidden content-panel">
                     
                     <!-- 装饰光晕 -->
                     <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-100/40 blur-[80px] rounded-full pointer-events-none"></div>
@@ -269,11 +554,11 @@
                 order-1 lg:order-2
                 手机端（默认）显示顺序为第1（优先显示），电脑端（lg）显示顺序为第2（右边）
             -->
-            <div class="lg:col-span-4 flex flex-col gap-3 h-full order-1 lg:order-2">
+            <div class="lg:col-span-4 flex flex-col gap-3 h-full order-1 lg:order-2 action-panel">
                 
                 <!-- 1. 系统登录入口 -->
                 <a href="https://node1.chatshare.biz/" target="_blank" 
-                   class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all" 
+                   class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all action-card" 
                    style="background: linear-gradient(135deg, rgba(219,234,254,0.9) 0%, rgba(191,219,254,0.7) 100%); border: 2px solid rgba(147,197,253,0.5);">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
@@ -289,7 +574,7 @@
 
                 <!-- 2. Chatshare激活码购买 -->
                 <a href="https://fe.dtyuedan.cn/shop/chatshare.top" target="_blank" 
-                   class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all" 
+                   class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all action-card" 
                    style="background: linear-gradient(135deg, rgba(219,234,254,0.9) 0%, rgba(191,219,254,0.7) 100%); border: 2px solid rgba(147,197,253,0.5);">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
@@ -304,8 +589,8 @@
                 </a>
                 
                 <!-- 3. 系统使用指南 -->
-                <a href="/help" target="_blank" 
-                   class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all" 
+                <a href="help.html" target="_blank" 
+                   class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all action-card" 
                    style="background: linear-gradient(135deg, rgba(219,234,254,0.9) 0%, rgba(191,219,254,0.7) 100%); border: 2px solid rgba(147,197,253,0.5);">
                     <div>
                         <div class="flex items-center gap-2 mb-1.5">
@@ -323,7 +608,7 @@
 
 
                 <!-- 联系模块 -->
-                <a href="javascript:void(0);" onclick="showContactToast(event)">
+                <a class="contact-link" href="javascript:void(0);" onclick="showContactToast(event)">
                 <div class="glass-card px-4 py-2.5 rounded-xl text-center shadow-sm flex-shrink-0">
                     <div class="flex items-center justify-center gap-3">
                         <div class="text-xs text-slate-500 font-medium">遇到问题？</div>
@@ -339,18 +624,18 @@
 
                                                     <!-- 4. API入口 -->
                     <a href="javascript:void(0);" onclick="showRechargeToast(event)" 
-                       class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all" 
+                       class="flex-1 glass-card glass-card-hover rounded-2xl p-5 flex items-center justify-between group transition-all action-card" 
                        style="background: linear-gradient(135deg, rgba(219,234,254,0.9) 0%, rgba(191,219,254,0.7) 100%); border: 2px solid rgba(147,197,253,0.5);">
                         <div>
                             <div class="flex items-center gap-2 mb-1.5">
-                                <span class="bg-purple-100 text-purple-600 text-xs px-2 py-0.5 rounded font-bold">官网</span>
-                                <h3 class="font-bold text-indigo-900 text-lg md:text-xl group-hover:text-purple-600 transition-colors">
+                                <span class="bg-teal-100 text-teal-600 text-xs px-2 py-0.5 rounded font-bold">官网</span>
+                                <h3 class="font-bold text-indigo-900 text-lg md:text-xl group-hover:text-teal-600 transition-colors">
                                     GPT等官网代充（非镜像！需自备网络！）
                                 </h3>
                             </div>
                             <p class="text-xs md:text-sm text-indigo-700/80">Gpt官网plus/pro等的代充（非镜像！需自备网络！）</p>
                         </div>
-                        <div class="w-12 h-12 md:w-14 md:h-14 bg-white/80 rounded-full flex items-center justify-center text-indigo-500 group-hover:bg-purple-600 group-hover:text-white transition-all shadow-sm flex-shrink-0 ml-3">
+                        <div class="w-12 h-12 md:w-14 md:h-14 bg-white/80 rounded-full flex items-center justify-center text-indigo-500 group-hover:bg-teal-600 group-hover:text-white transition-all shadow-sm flex-shrink-0 ml-3">
                             <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5-6h3m-9 8h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
